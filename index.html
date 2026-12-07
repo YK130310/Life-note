@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#18212f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LIFE NOTE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>LIFE NOTE</title>
+<style>
+:root{--bg:#f4f5f7;--paper:#fff;--ink:#202938;--muted:#8b94a3;--line:#e8ebef;--navy:#18212f;--blue:#627d9d;--blue2:#eaf0f6;--green:#4f8a73;--greenbg:#eaf3ef;--red:#c16f6f;--shadow:0 8px 28px rgba(25,38,55,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:620px;margin:auto;min-height:100vh}.top{background:var(--navy);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 22px 24px;border-radius:0 0 26px 26px}.topline{display:flex;justify-content:space-between;align-items:center}.brand{font-size:12px;letter-spacing:.2em;color:#c5d0dd;font-weight:700}.today{font-size:13px;color:#c5d0dd}.greeting{font-size:27px;font-weight:650;margin:20px 0 4px;letter-spacing:.02em}.sub{font-size:12px;color:#bdc7d3}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px}.stat label{display:block;font-size:11px;color:#c5d0dd;margin-bottom:7px}.stat strong{font-size:23px;font-weight:650;letter-spacing:.01em}.stat small{font-size:11px;color:#c5d0dd;margin-left:3px}.main{padding:20px 17px 0}.tabs{display:flex;gap:7px;background:#e9edf1;padding:5px;border-radius:14px;margin-bottom:19px}.tab{flex:1;border:0;background:transparent;padding:11px 5px;border-radius:10px;color:#788393;font-size:13px;font-weight:650}.tab.active{background:#fff;color:var(--navy);box-shadow:0 2px 8px #17233412}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:3px 2px 12px}.sectionhead h2{font-size:17px;margin:0;font-weight:700}.muted{color:var(--muted);font-size:12px}.card{background:var(--paper);border:1px solid #edf0f3;border-radius:18px;padding:16px;margin-bottom:13px;box-shadow:var(--shadow)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.progress{height:7px;background:#edf0f3;border-radius:20px;overflow:hidden;margin:12px 0 8px}.progress span{display:block;height:100%;background:var(--green);border-radius:20px;transition:width .2s}.routine{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid #f0f2f4}.routine:last-child{border-bottom:0}.check{width:25px;height:25px;border:1.5px solid #cbd2da;border-radius:50%;display:grid;place-items:center;background:white;color:white;flex-shrink:0}.check.done{background:var(--green);border-color:var(--green)}.check svg{width:14px;height:14px}.rname{font-size:14px;font-weight:550}.rname.done{color:#a0a8b2;text-decoration:line-through}.pill{font-size:10px;background:var(--greenbg);color:var(--green);padding:5px 8px;border-radius:20px}.primary{background:var(--navy);color:white;border:0;border-radius:12px;padding:13px 16px;font-weight:650;font-size:13px}.secondary{background:var(--blue2);color:#435b77;border:0;border-radius:12px;padding:11px 13px;font-weight:650;font-size:12px}.danger{background:#fbefef;color:var(--red);border:0;border-radius:10px;padding:8px 10px;font-size:12px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field label{font-size:11px;color:#748092;font-weight:650}.field input,.field select{width:100%;border:1px solid #e2e6eb;border-radius:11px;background:#fff;padding:12px;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#8299b3}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.amount{font-size:23px;font-weight:700}.expenseitem{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #f0f2f4}.expenseitem:last-child{border-bottom:0}.catdot{width:36px;height:36px;border-radius:12px;background:var(--blue2);display:grid;place-items:center;font-size:16px}.expensemeta{flex:1;min-width:0}.expensemeta b{font-size:13px;display:block}.expensemeta small{font-size:11px;color:var(--muted)}.expensevalue{font-size:14px;font-weight:700;white-space:nowrap}.bars{display:flex;flex-direction:column;gap:12px}.barline{display:grid;grid-template-columns:72px 1fr 76px;align-items:center;gap:8px;font-size:11px}.barbg{height:7px;border-radius:20px;background:#edf0f3;overflow:hidden}.barbg i{display:block;height:100%;background:#8298b1;border-radius:20px}.barline strong{text-align:right;font-size:11px}.weekday{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.daybtn{border:1px solid #e5e9ed;background:white;color:#8b94a3;border-radius:10px;padding:9px 0;font-size:11px}.daybtn.on{background:var(--navy);color:white;border-color:var(--navy)}.routineedit{padding:12px 0;border-bottom:1px solid #eff1f4}.routineedit:last-child{border:0}.daysmini{display:flex;gap:4px;margin-top:8px}.daysmini span{font-size:10px;color:#9aa3af;background:#f1f3f5;padding:4px 6px;border-radius:6px}.daysmini span.on{background:#e7edf4;color:#4d6683}.empty{text-align:center;color:#9aa3af;padding:25px 8px;font-size:13px}.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-top:1px solid #e8ebef;padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}.navinner{width:100%;max-width:620px;display:flex;justify-content:space-around}.nav button{border:0;background:transparent;color:#9aa3af;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 18px}.nav button.active{color:var(--navy);font-weight:700}.nav svg{width:20px;height:20px}.hidden{display:none!important}.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#202938;color:white;padding:10px 16px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}.toast.show{opacity:1}.monthnav{display:flex;align-items:center;gap:12px}.monthnav button{border:0;background:#f1f3f5;border-radius:9px;width:29px;height:29px;color:#526174}.smallnote{font-size:11px;color:#9aa3af;line-height:1.6}.modalback{position:fixed;inset:0;background:#10182766;z-index:20;display:flex;align-items:flex-end;justify-content:center}.modal{background:white;width:100%;max-width:620px;border-radius:22px 22px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modalhead h3{margin:0;font-size:17px}.close{border:0;background:#f1f3f5;border-radius:50%;width:30px;height:30px}.footactions{display:flex;gap:9px;margin-top:14px}.footactions>*{flex:1}
+@media(min-width:650px){body{padding:20px 0 90px}.top{border-radius:26px}.nav{bottom:14px;border:1px solid #e8ebef;border-radius:20px;left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100% - 28px));padding-bottom:9px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="topline"><div class="brand">LIFE NOTE</div><div class="today" id="todayLabel"></div></div>
+ <div class="greeting">今日を、整える。</div><div class="sub">小さな記録を、毎日の積み重ねに。</div>
+ <div class="stats">
+  <div class="stat"><label>今月の支出</label><strong id="monthTotal">¥0</strong><small>今月</small></div>
+  <div class="stat"><label>今日の日課</label><strong id="todayProgress">0 / 0</strong><small id="todayPercent">0%</small></div>
+ </div>
+</header>
+<main class="main">
+ <div class="tabs">
+  <button class="tab active" data-tab="home">ホーム</button>
+  <button class="tab" data-tab="expenses">支出</button>
+  <button class="tab" data-tab="routines">日課</button>
+  <button class="tab" data-tab="stats">記録</button>
+ </div>
+ <section id="homeView">
+  <div class="sectionhead"><h2>今日の日課</h2><span class="muted" id="streakLabel">継続 0日</span></div>
+  <div class="card"><div class="row"><span class="muted" id="homeRoutineCaption">今日のチェックリスト</span><span class="pill" id="homeRate">0% 達成</span></div><div class="progress"><span id="homeProgressBar" style="width:0%"></span></div><div id="homeRoutines"></div></div>
+  <div class="sectionhead"><h2>今日の支出</h2><button class="secondary" onclick="openExpenseForm()">＋ 記録する</button></div>
+  <div class="card"><div class="row"><span class="muted">今日使った金額</span><strong class="amount" id="todayTotal">¥0</strong></div><div id="todayExpenses"></div></div>
+  <div class="smallnote">※ 記録はこのiPhoneのブラウザ内に保存されます。</div>
+ </section>
+ <section id="expensesView" class="hidden">
+  <div class="sectionhead"><h2>支出管理</h2><button class="primary" onclick="openExpenseForm()">＋ 支出を追加</button></div>
+  <div class="card">
+   <div class="row"><span class="muted">月間支出</span><div class="monthnav"><button onclick="shiftMonth(-1)">‹</button><b id="expenseMonth"></b><button onclick="shiftMonth(1)">›</button></div></div>
+   <div class="amount" style="margin:10px 0 15px" id="expenseMonthTotal">¥0</div>
+   <div class="bars" id="categoryBars"></div>
+  </div>
+  <div class="sectionhead"><h2>支出履歴</h2><span class="muted" id="expenseCount"></span></div>
+  <div class="card" id="expenseList"></div>
+ </section>
+ <section id="routinesView" class="hidden">
+  <div class="sectionhead"><h2>日課の設定</h2><button class="primary" onclick="openRoutineForm()">＋ 日課を追加</button></div>
+  <div class="card"><p class="muted" style="margin:0 0 13px">曜日ごとに、取り組みたい日課を設定できます。</p><div id="routineSettings"></div></div>
+  <div class="card"><b style="font-size:14px">達成状況</b><div class="row" style="margin-top:12px"><span class="muted">直近7日間の達成率</span><strong id="weekRate">0%</strong></div><div class="progress"><span id="weekBar" style="width:0%"></span></div><div class="row"><span class="muted">連続達成日数</span><b id="routineStreak">0日</b></div></div>
+ </section>
+ <section id="statsView" class="hidden">
+  <div class="sectionhead"><h2>月ごとの振り返り</h2><span class="muted">日課報酬の集計</span></div>
+  <div class="card">
+   <div class="field"><label>振り返る月</label><input id="reviewMonth" type="month"></div>
+   <div class="row"><span class="muted">達成した日課の報酬合計</span><span class="pill" id="allowanceTarget">翌々月分</span></div>
+   <div class="amount" id="reviewReward" style="font-size:30px;margin:8px 0 4px">¥0</div>
+   <div class="smallnote" id="allowanceExplanation">この月の達成分が、翌々月のお小遣いになります。</div>
+   <div id="settlementStatus" class="smallnote" style="margin-top:10px"></div>
+   <button class="primary" id="settleButton" style="width:100%;margin-top:12px" onclick="confirmMonthlyAllowance()">この月のお小遣いを確定する</button>
+   <div class="row" style="margin-top:15px"><span class="muted">達成タスク数</span><b id="reviewDoneCount">0回</b></div>
+   <div class="row" style="margin-top:8px"><span class="muted">実施予定タスク数</span><b id="reviewTotalCount">0回</b></div>
+   <div class="progress"><span id="reviewProgress" style="width:0%"></span></div>
+   <div id="reviewTaskBreakdown"></div>
+  </div>
+  <div class="sectionhead"><h2>支出の記録</h2><span class="muted">今月</span></div>
+  <div class="card"><span class="muted">今月の支出合計</span><div class="amount" id="statsTotal" style="margin:7px 0 14px">¥0</div><div class="bars" id="statsBars"></div></div>
+  <div class="card"><b style="font-size:14px">日課の記録</b><div class="row" style="margin-top:13px"><span class="muted">今月の達成率</span><strong id="monthRoutineRate">0%</strong></div><div class="progress"><span id="monthRoutineBar" style="width:0%"></span></div><div class="row"><span class="muted">最長連続達成</span><b id="bestStreak">0日</b></div></div>
+  <div class="card"><b style="font-size:14px">データについて</b><p class="smallnote">データは外部サーバーには送信されず、このiPhoneのブラウザ内に保存されます。Safariの履歴・Webサイトデータを消去すると、記録も消える場合があります。必要に応じてバックアップを保存してください。</p><div class="footactions"><button class="secondary" onclick="exportData()">バックアップを書き出す</button><button class="secondary" onclick="document.getElementById('importFile').click()">復元する</button><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)"></div></div>
+ </section>
+</main>
+</div>
+<nav class="nav"><div class="navinner">
+ <button class="active" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>ホーム</button>
+ <button data-tab="expenses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M7 15h3"/></svg>支出</button>
+ <button data-tab="routines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4L19 6"/><path d="M20 12v7H4V5h11"/></svg>日課</button>
+ <button data-tab="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/></svg>記録</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+<div id="modalRoot"></div>
+<script>
+const CATS=[["食費","🍽️"],["日用品","🧴"],["交通費","🚃"],["趣味","🎨"],["美容・服","🧥"],["交際費","☕"],["医療","＋"],["その他","📦"]];
+const WD=["日","月","火","水","木","金","土"];
+const KEY="life-note-v1";
+let data=load(), shownMonth=new Date();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{expenses:[],routines:[],checks:{},settlements:{}}}catch(e){return{expenses:[],routines:[],checks:{},settlements:{}}}}
+function save(){if(!data.settlements)data.settlements={};localStorage.setItem(KEY,JSON.stringify(data))}
+function yen(n){return "¥"+Number(n||0).toLocaleString("ja-JP")}
+function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function parseDate(s){let [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
+function today(){return dateKey(new Date())}
+function monthKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`}
+function monthExpenses(m){return data.expenses.filter(x=>x.date.startsWith(m))}
+function sum(xs){return xs.reduce((a,x)=>a+Number(x.amount),0)}
+function activeRoutines(day){let wd=parseDate(day).getDay();return data.routines.filter(r=>r.days.includes(wd))}
+function doneIds(day){return data.checks[day]||[]}
+function completion(day){let rs=activeRoutines(day);return rs.length?doneIds(day).filter(id=>rs.some(r=>r.id===id)).length/rs.length:0}
+function streak(){let d=new Date();let n=0;for(let i=0;i<366;i++){let k=dateKey(d),rs=activeRoutines(k);if(!rs.length){d.setDate(d.getDate()-1);continue}if(completion(k)>=1){n++;d.setDate(d.getDate()-1)}else break}return n}
+function bestStreak(){let dates=Object.keys(data.checks).sort();let best=0,run=0,prev=null;for(let k of dates){let rs=activeRoutines(k);if(!rs.length||completion(k)<1){run=0;prev=k;continue}let d=parseDate(k);if(prev&&Math.round((d-parseDate(prev))/86400000)===1)run++;else run=1;best=Math.max(best,run);prev=k}return best}
+function showToast(t){let el=document.getElementById("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
+function switchTab(tab){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));["home","expenses","routines","stats"].forEach(x=>document.getElementById(x+"View").classList.toggle("hidden",x!==tab));render()}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+function render(){let now=new Date(),tk=today(),mk=monthKey(now),me=monthExpenses(mk),rs=activeRoutines(tk),done=doneIds(tk),n=rs.filter(r=>done.includes(r.id)).length,p=rs.length?Math.round(n/rs.length*100):0;
+document.getElementById("todayLabel").textContent=`${now.getFullYear()}.${now.getMonth()+1}.${now.getDate()}（${WD[now.getDay()]}）`;
+document.getElementById("monthTotal").textContent=yen(sum(me));document.getElementById("todayProgress").textContent=`${n} / ${rs.length}`;document.getElementById("todayPercent").textContent=p+"%";
+document.getElementById("streakLabel").textContent=`継続 ${streak()}日`;document.getElementById("homeRate").textContent=p+"% 達成";document.getElementById("homeProgressBar").style.width=p+"%";
+document.getElementById("homeRoutineCaption").textContent=rs.length?`${rs.length}個の今日のタスク`:"今日の日課はありません";
+document.getElementById("homeRoutines").innerHTML=rs.length?rs.map(r=>`<div class="routine"><button class="check ${done.includes(r.id)?"done":""}" onclick="toggleCheck('${r.id}')" aria-label="完了"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m4 10 4 4 8-9"/></svg></button><span class="rname ${done.includes(r.id)?"done":""}">${esc(r.name)}</span>${done.includes(r.id)?'<span class="pill">DONE</span>':""}</div>`).join(""):'<div class="empty">日課を設定すると、ここに表示されます。</div>';
+let te=data.expenses.filter(x=>x.date===tk);document.getElementById("todayTotal").textContent=yen(sum(te));document.getElementById("todayExpenses").innerHTML=te.length?te.slice().reverse().slice(0,4).map(expenseRow).join(""):'<div class="empty">今日の支出はまだありません。</div>';
+renderExpenses();renderRoutines();renderStats();renderMonthlyReview();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function expenseRow(x){let c=CATS.find(a=>a[0]===x.cat)||CATS.at(-1);return `<div class="expenseitem"><div class="catdot">${c[1]}</div><div class="expensemeta"><b>${esc(x.cat)}${x.memo?" · "+esc(x.memo):""}</b><small>${x.date}</small></div><div class="expensevalue">${yen(x.amount)}</div></div>`}
+function renderExpenses(){let mk=monthKey(shownMonth),xs=monthExpenses(mk),total=sum(xs);document.getElementById("expenseMonth").textContent=`${shownMonth.getFullYear()}年${shownMonth.getMonth()+1}月`;document.getElementById("expenseMonthTotal").textContent=yen(total);document.getElementById("expenseCount").textContent=xs.length+"件";
+let vals=CATS.map(c=>({cat:c[0],emoji:c[1],v:sum(xs.filter(x=>x.cat===c[0]))})).filter(x=>x.v).sort((a,b)=>b.v-a.v);document.getElementById("categoryBars").innerHTML=vals.length?vals.map(x=>`<div class="barline"><span>${x.emoji} ${x.cat}</span><div class="barbg"><i style="width:${total?x.v/total*100:0}%"></i></div><strong>${yen(x.v)}</strong></div>`).join(""):'<div class="empty">この月の支出はありません。</div>';
+document.getElementById("expenseList").innerHTML=xs.length?xs.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(x=>`<div class="expenseitem"><div class="catdot">${(CATS.find(c=>c[0]===x.cat)||CATS.at(-1))[1]}</div><div class="expensemeta"><b>${esc(x.cat)}${x.memo?" · "+esc(x.memo):""}</b><small>${x.date}</small></div><div class="expensevalue">${yen(x.amount)}</div><button class="danger" onclick="deleteExpense('${x.id}')">削除</button></div>`).join(""):'<div class="empty">支出を記録すると、ここに履歴が表示されます。</div>'}
+function shiftMonth(n){shownMonth.setMonth(shownMonth.getMonth()+n);renderExpenses()}
+function openExpenseForm(){let root=document.getElementById("modalRoot");root.innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h3>支出を記録</h3><button class="close" onclick="closeModal()">×</button></div><form id="expenseForm"><div class="field"><label>金額（円）</label><input name="amount" type="number" min="1" step="1" placeholder="例：1200" required inputmode="numeric"></div><div class="formgrid"><div class="field"><label>日付</label><input name="date" type="date" value="${today()}" required></div><div class="field"><label>カテゴリ</label><select name="cat">${CATS.map(c=>`<option>${c[0]}</option>`).join("")}</select></div></div><div class="field"><label>メモ（任意）</label><input name="memo" maxlength="40" placeholder="例：昼食、文房具"></div><button class="primary" style="width:100%">保存する</button></form></div></div>`;
+document.getElementById("expenseForm").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);data.expenses.push({id:String(Date.now()),amount:Number(f.get("amount")),date:f.get("date"),cat:f.get("cat"),memo:f.get("memo").trim()});save();closeModal();render();showToast("支出を保存しました")}}
+function deleteExpense(id){if(!confirm("この支出を削除しますか？"))return;data.expenses=data.expenses.filter(x=>x.id!==id);save();render()}
+function closeModal(){document.getElementById("modalRoot").innerHTML=""}
+function toggleCheck(id){let k=today(),a=doneIds(k);data.checks[k]=a.includes(id)?a.filter(x=>x!==id):[...a,id];save();render()}
+function renderRoutines(){document.getElementById("routineSettings").innerHTML=data.routines.length?data.routines.map(r=>`<div class="routineedit"><div class="row"><div><b style="font-size:13px">${esc(r.name)}</b><div class="muted" style="margin-top:3px">1回 ${yen(r.reward||0)}</div></div><button class="danger" onclick="deleteRoutine('${r.id}')">削除</button></div><div class="daysmini">${WD.map((d,i)=>`<span class="${r.days.includes(i)?"on":""}">${d}</span>`).join("")}</div></div>`).join(""):'<div class="empty">まだ日課がありません。追加してみましょう。</div>';
+let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);days.push(dateKey(d))}let total=0,done=0;days.forEach(k=>{let rr=activeRoutines(k);total+=rr.length;done+=rr.filter(r=>doneIds(k).includes(r.id)).length});let rate=total?Math.round(done/total*100):0;document.getElementById("weekRate").textContent=rate+"%";document.getElementById("weekBar").style.width=rate+"%";document.getElementById("routineStreak").textContent=streak()+"日"}
+function openRoutineForm(){let root=document.getElementById("modalRoot");root.innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h3>日課を追加</h3><button class="close" onclick="closeModal()">×</button></div><form id="routineForm"><div class="field"><label>日課の名前</label><input name="name" maxlength="30" placeholder="例：ストレッチ、読書" required></div><div class="field"><label>1回達成したときの報酬（円）</label><input name="reward" type="number" min="0" step="1" value="50" required inputmode="numeric"><span class="smallnote">達成した回数 × 報酬額が、翌々月のお小遣いに加算されます。</span></div><div class="field"><label>実施する曜日</label><div class="weekday">${WD.map((d,i)=>`<button type="button" class="daybtn ${i!==0&&i!==6?"on":""}" data-day="${i}">${d}</button>`).join("")}</div></div><button class="primary" style="width:100%;margin-top:17px">追加する</button></form></div></div>`;
+document.querySelectorAll(".daybtn").forEach(b=>b.onclick=()=>b.classList.toggle("on"));document.getElementById("routineForm").onsubmit=e=>{e.preventDefault();let days=[...document.querySelectorAll(".daybtn.on")].map(b=>Number(b.dataset.day));if(!days.length){showToast("曜日を1つ以上選んでください");return}let formData=new FormData(e.target);data.routines.push({id:String(Date.now()),name:formData.get("name").trim(),reward:Number(formData.get("reward")||0),days});save();closeModal();render();showToast("日課を追加しました")}}
+function deleteRoutine(id){if(!confirm("この日課を削除しますか？過去の達成記録は残ります。"))return;data.routines=data.routines.filter(r=>r.id!==id);save();render()}
+function renderStats(){let mk=monthKey(new Date()),xs=monthExpenses(mk),total=sum(xs);document.getElementById("statsTotal").textContent=yen(total);let vals=CATS.map(c=>({cat:c[0],emoji:c[1],v:sum(xs.filter(x=>x.cat===c[0]))})).filter(x=>x.v).sort((a,b)=>b.v-a.v);document.getElementById("statsBars").innerHTML=vals.length?vals.map(x=>`<div class="barline"><span>${x.emoji} ${x.cat}</span><div class="barbg"><i style="width:${total?x.v/total*100:0}%"></i></div><strong>${yen(x.v)}</strong></div>`).join(""):'<div class="empty">支出記録がありません。</div>';
+let y=new Date().getFullYear(),m=new Date().getMonth(),days=new Date(y,m+1,0).getDate(),t=0,d=0;for(let i=1;i<=days;i++){let k=dateKey(new Date(y,m,i)),r=activeRoutines(k);t+=r.length;d+=r.filter(x=>doneIds(k).includes(x.id)).length}let rate=t?Math.round(d/t*100):0;document.getElementById("monthRoutineRate").textContent=rate+"%";document.getElementById("monthRoutineBar").style.width=rate+"%";document.getElementById("bestStreak").textContent=bestStreak()+"日"}
+function renderMonthlyReview(){
+ let input=document.getElementById("reviewMonth");if(!input)return;
+ if(!input.value)input.value=monthKey(new Date());
+ let mk=input.value;if(!/^\\d{4}-\\d{2}$/.test(mk))return;
+ let [yy,mm]=mk.split("-").map(Number),daysInMonth=new Date(yy,mm,0).getDate();
+ let routines=data.routines||[],breakdown=[],doneTotal=0,scheduledTotal=0,rewardTotal=0;
+ routines.forEach(r=>{
+  let scheduled=0,done=0;
+  for(let day=1;day<=daysInMonth;day++){
+   let dt=new Date(yy,mm-1,day),k=dateKey(dt);
+   if((r.days||[]).includes(dt.getDay())){scheduled++;if(doneIds(k).includes(r.id))done++}
+  }
+  if(scheduled){let earned=done*Number(r.reward||0);scheduledTotal+=scheduled;doneTotal+=done;rewardTotal+=earned;breakdown.push({name:r.name,done,scheduled,reward:Number(r.reward||0),earned})}
+ });
+ let [y,m]=mk.split("-").map(Number),target=new Date(y,m-1+2,1),targetText=`${target.getFullYear()}年${target.getMonth()+1}月分のお小遣い`;
+ let settlement=(data.settlements||{})[mk];
+ document.getElementById("allowanceTarget").textContent=targetText;
+ document.getElementById("reviewReward").textContent=yen(settlement?settlement.amount:rewardTotal);
+ document.getElementById("allowanceExplanation").textContent=settlement
+  ? `${mk.replace("-","年")}月分は確定済みです。確定後に日課や報酬額を変更しても、この金額は変わりません。`
+  : `${mk.replace("-","年")}月の達成分を集計。${targetText}に反映します。`;
+ document.getElementById("settlementStatus").textContent=settlement
+  ? `✓ 確定済み：${settlement.confirmedAt||""} · ${targetText}`
+  : "未確定：月末の振り返り後に金額を確定できます。";
+ let settleButton=document.getElementById("settleButton");
+ settleButton.disabled=!!settlement;
+ settleButton.textContent=settlement?"確定済み（変更できません）":"この月のお小遣いを確定する";
+ settleButton.style.opacity=settlement?".55":"1";
+ settleButton.style.cursor=settlement?"default":"pointer";
+ document.getElementById("reviewDoneCount").textContent=doneTotal+"回";
+ document.getElementById("reviewTotalCount").textContent=scheduledTotal+"回";
+ document.getElementById("reviewProgress").style.width=(scheduledTotal?doneTotal/scheduledTotal*100:0)+"%";
+ document.getElementById("reviewTaskBreakdown").innerHTML=breakdown.length?breakdown.map(x=>`<div class="routineedit"><div class="row"><b style="font-size:13px">${esc(x.name)}</b><b>${yen(x.earned)}</b></div><div class="row" style="margin-top:5px"><span class="muted">${x.done}/${x.scheduled}回達成 · 1回 ${yen(x.reward)}</span><span class="muted">${x.scheduled?Math.round(x.done/x.scheduled*100):0}%</span></div></div>`).join(""):'<div class="empty">この月に集計できる日課がありません。</div>';
+}
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="reviewMonth")renderMonthlyReview()});
+function confirmMonthlyAllowance(){
+ let input=document.getElementById("reviewMonth"),mk=input&&input.value;
+ if(!mk)return;
+ if(!data.settlements)data.settlements={};
+ if(data.settlements[mk]){showToast("この月のお小遣いは確定済みです");return}
+ let [yy,mm]=mk.split("-").map(Number),daysInMonth=new Date(yy,mm,0).getDate();
+ let breakdown=[],amount=0;
+ (data.routines||[]).forEach(r=>{
+  let count=0;
+  for(let day=1;day<=daysInMonth;day++){
+   let dt=new Date(yy,mm-1,day),k=dateKey(dt);
+   if((r.days||[]).includes(dt.getDay())&&doneIds(k).includes(r.id))count++;
+  }
+  let reward=Number(r.reward||0),earned=count*reward;
+  if(count||earned)breakdown.push({routineId:r.id,name:r.name,count,reward,earned});
+  amount+=earned;
+ });
+ let [y,m]=mk.split("-").map(Number),target=new Date(y,m-1+2,1);
+ let targetText=`${target.getFullYear()}年${target.getMonth()+1}月分`;
+ if(!confirm(`${mk.replace("-","年")}月分のお小遣いを ${yen(amount)} で確定しますか？\n\nこの金額は${targetText}として保存され、確定後は日課や報酬額を変更しても変わりません。`))return;
+ data.settlements[mk]={sourceMonth:mk,targetMonth:`${target.getFullYear()}-${String(target.getMonth()+1).padStart(2,"0")}`,amount,breakdown,confirmedAt:today()};
+ save();renderMonthlyReview();showToast(`${targetText}のお小遣いを確定しました`);
+}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="life-note-backup-"+today()+".json";a.click();URL.revokeObjectURL(url);showToast("バックアップを作成しました")}
+function importData(e){let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!Array.isArray(x.expenses)||!Array.isArray(x.routines)||typeof x.checks!=="object")throw Error();if(!x.settlements)x.settlements={};if(!confirm("現在のデータをバックアップの内容で置き換えますか？"))return;data=x;save();render();showToast("データを復元しました")}catch(err){alert("バックアップファイルを読み込めませんでした。")}e.target.value=""};reader.readAsText(file)}
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
